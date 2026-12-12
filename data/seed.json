@@ -1,0 +1,309 @@
+{
+ "posts": [
+  {
+   "slug": "ztraty-a-nalezy",
+   "title": "Ztráty a nálezy",
+   "excerpt": "Majitel nálezu se přihlásil 🙂 Přátelé, při toulkách přírodou se svým psím kamarádem Maxem obvykle sbírám plechovky, PET lahve a další odpadky. To do přírody nepatří.Dnes jsem ale našel něco …",
+   "body": "<p>Majitel nálezu se přihlásil 🙂 Přátelé, při toulkách přírodou se svým psím kamarádem Maxem obvykle sbírám plechovky, PET lahve a další odpadky. To do přírody nepatří.Dnes jsem ale našel něco …</p>",
+   "category": "aktuality",
+   "cover_url": "data/media/nalez.jpg",
+   "published_at": "2026-11-24T15:37:20+00:00",
+   "legacy_url": "https://benetice.net/2026/11/ztraty-a-nalezy/",
+   "status": "published"
+  },
+  {
+   "slug": "pozvanka-na-halloweenskou-stezku",
+   "title": "Pozvánka na Halloweenskou stezku",
+   "excerpt": "",
+   "body": "",
+   "category": "aktuality",
+   "cover_url": "data/media/halloween.png",
+   "published_at": "2026-10-16T16:33:45+00:00",
+   "legacy_url": "https://benetice.net/2026/10/pozvanka-na-halloweenskou-stezku/",
+   "status": "published"
+  },
+  {
+   "slug": "prejezd-vysociny-kolmo-xvi",
+   "title": "Přejezd Vysočiny kolmo XVI.",
+   "excerpt": "Nejedeme na závody, ale na vyjížďku rodným krajem! Kdy a kde: neděle 6.9.2026 v 9.00 hod od sokolovny v Okříškách (Třebíčáci a Okřešičáci se mohou připojit v 9.35 na Vantyberku, Benetičáci a Čechtíňáci …",
+   "body": "<p>Nejedeme na závody, ale na vyjížďku rodným krajem! Kdy a kde: neděle 6.9.2026 v 9.00 hod od sokolovny v Okříškách (Třebíčáci a Okřešičáci se mohou připojit v 9.35 na Vantyberku, Benetičáci a Čechtíňáci …</p>",
+   "category": "aktuality",
+   "cover_url": "data/media/cyklisti.jpg",
+   "published_at": "2026-08-24T09:51:43+00:00",
+   "legacy_url": "https://benetice.net/2026/08/prejezd-vysociny-kolmo-xvi/",
+   "status": "published"
+  },
+  {
+   "slug": "zakonceni-prazdnin",
+   "title": "Zakončení prázdnin",
+   "excerpt": "",
+   "body": "",
+   "category": "aktuality",
+   "cover_url": "data/media/konec-prazdnin.png",
+   "published_at": "2026-08-21T15:39:52+00:00",
+   "legacy_url": "https://benetice.net/2026/08/zakonceni-prazdnin/",
+   "status": "published"
+  },
+  {
+   "slug": "zakaz-zalevani",
+   "title": "Zákaz zalévání",
+   "excerpt": "",
+   "body": "",
+   "category": "aktuality",
+   "cover_url": null,
+   "published_at": "2026-08-15T16:56:55+00:00",
+   "legacy_url": "https://benetice.net/2026/08/zakaz-zalevani/",
+   "status": "published"
+  },
+  {
+   "slug": "cechtinska-kola-2",
+   "title": "Čechtínská kola",
+   "excerpt": "Čechtínská kola XXIV ročník. Cyklistický kroužek Čechtín pořádá v neděli 23.8.2026 tradiční cyklisticko-turistickou akci o délce 31,5 km, převýšení 430 m (nebo 63 km, převýšení 860 m). Účastnit se mohou ženy a muži ve věku …",
+   "body": "<p>Čechtínská kola XXIV ročník. Cyklistický kroužek Čechtín pořádá v neděli 23.8.2026 tradiční cyklisticko-turistickou akci o délce 31,5 km, převýšení 430 m (nebo 63 km, převýšení 860 m). Účastnit se mohou ženy a muži ve věku …</p>",
+   "category": "aktuality",
+   "cover_url": "data/media/cechtinska-kola.jpg",
+   "published_at": "2026-07-27T08:38:56+00:00",
+   "legacy_url": "https://benetice.net/2026/07/cechtinska-kola-2/",
+   "status": "published"
+  },
+  {
+   "slug": "objizdka",
+   "title": "Objížďka",
+   "excerpt": "V příloze je plánek dopravní objížďky Věstoňovice – Bal. most v období 18.5. – 31.7.2026",
+   "body": "<p>V příloze je plánek dopravní objížďky Věstoňovice – Bal. most v období 18.5. – 31.7.2026</p>",
+   "category": "aktuality",
+   "cover_url": "data/media/objizdka.jpg",
+   "published_at": "2026-04-10T15:59:42+00:00",
+   "legacy_url": "https://benetice.net/2026/04/objizdka/",
+   "status": "published"
+  },
+  {
+   "slug": "pozor-pri-zateplovani-budov-na-energeticka-zarizeni",
+   "title": "Pozor při zateplování budov na energetická zařízení!",
+   "excerpt": "",
+   "body": "",
+   "category": "aktuality",
+   "cover_url": null,
+   "published_at": "2026-02-19T17:11:59+00:00",
+   "legacy_url": "https://benetice.net/2026/02/pozor-pri-zateplovani-budov-na-energeticka-zarizeni/",
+   "status": "published"
+  },
+  {
+   "slug": "nakaza-ptaci-chripkou-v-rudikove",
+   "title": "Nákaza Ptačí chřipkou  v Rudíkově",
+   "excerpt": "",
+   "body": "",
+   "category": "aktuality",
+   "cover_url": null,
+   "published_at": "2026-02-19T17:08:58+00:00",
+   "legacy_url": "https://benetice.net/2026/02/nakaza-ptaci-chripkou-v-rudikove/",
+   "status": "published"
+  },
+  {
+   "slug": "smutecni-oznameni-8",
+   "title": "Smuteční oznámení",
+   "excerpt": "Album – opustili nás",
+   "body": "<p>Album – opustili nás</p>",
+   "category": "aktuality",
+   "cover_url": "data/media/smutecni-oznameni.jpg",
+   "published_at": "2026-02-04T15:40:28+00:00",
+   "legacy_url": "https://benetice.net/2026/02/smutecni-oznameni-8/",
+   "status": "published"
+  }
+ ],
+ "pages": [
+  {
+   "slug": "urad-a-samosprava",
+   "title": "Obecní úřad",
+   "section": "urad",
+   "sort": 0,
+   "legacy_url": "https://benetice.net/urad-a-samosprava/",
+   "body": ""
+  },
+  {
+   "slug": "uredni-deska",
+   "title": "Úřední deska",
+   "section": "urad",
+   "sort": 1,
+   "legacy_url": "https://benetice.net/urad-a-samosprava/uredni-deska/",
+   "body": ""
+  },
+  {
+   "slug": "zastupitelstvo-obce",
+   "title": "Zastupitelstvo obce",
+   "section": "urad",
+   "sort": 2,
+   "legacy_url": "https://benetice.net/urad-a-samosprava/zastupitelstvo-obce/",
+   "body": ""
+  },
+  {
+   "slug": "zasedani-zo",
+   "title": "Zasedání ZO",
+   "section": "urad",
+   "sort": 3,
+   "legacy_url": "https://benetice.net/urad-a-samosprava/zasedani-zo/",
+   "body": ""
+  },
+  {
+   "slug": "vyhlasky-a-narizeni",
+   "title": "Vyhlášky a nařízení",
+   "section": "urad",
+   "sort": 4,
+   "legacy_url": "https://benetice.net/urad-a-samosprava/vyhlasky-a-narizeni/",
+   "body": ""
+  },
+  {
+   "slug": "rozpocet-obce",
+   "title": "Rozpočet obce",
+   "section": "urad",
+   "sort": 5,
+   "legacy_url": "https://benetice.net/urad-a-samosprava/rozpocet_obce/",
+   "body": ""
+  },
+  {
+   "slug": "rozpocet-zs",
+   "title": "Rozpočet ZŠ Benetice",
+   "section": "urad",
+   "sort": 6,
+   "legacy_url": "https://benetice.net/urad-a-samosprava/rozpocet-zs/",
+   "body": ""
+  },
+  {
+   "slug": "uzemni-plan-obce",
+   "title": "Územní plán obce",
+   "section": "urad",
+   "sort": 7,
+   "legacy_url": "https://benetice.net/urad-a-samosprava/uzemni-plan-obce/",
+   "body": ""
+  },
+  {
+   "slug": "kontakty",
+   "title": "Kontakty",
+   "section": "urad",
+   "sort": 8,
+   "legacy_url": "https://benetice.net/urad-a-samosprava/kontakty/",
+   "body": "<h2>Obecní úřad Benetice</h2>\n<p>Benetice 46, 675 06 Benetice</p>\n<table>\n<tr><th>Telefon</th><td><a href=\"tel:+420725101306\">725 101 306</a> (starostka)</td></tr>\n<tr><th>E-mail</th><td><a href=\"mailto:ou.benetice@seznam.cz\">ou.benetice@seznam.cz</a></td></tr>\n<tr><th>Datová schránka</th><td>cxxavch</td></tr>\n<tr><th>IČO</th><td>00375381</td></tr>\n<tr><th>Bankovní spojení</th><td>KB Třebíč, 14421711/0100</td></tr>\n<tr><th>Úřední hodiny</th><td>pátek 17:00–18:00</td></tr>\n</table>"
+  },
+  {
+   "slug": "krizove-rizeni",
+   "title": "Krizové řízení a ochrana obyvatelstva",
+   "section": "urad",
+   "sort": 9,
+   "legacy_url": "https://benetice.net/urad-a-samosprava/krizove-rizeni/",
+   "body": ""
+  },
+  {
+   "slug": "gdpr",
+   "title": "GDPR",
+   "section": "urad",
+   "sort": 10,
+   "legacy_url": "https://benetice.net/urad-a-samosprava/gdpr/",
+   "body": ""
+  },
+  {
+   "slug": "profil-zadavatele",
+   "title": "Profil zadavatele a veřejné zakázky",
+   "section": "urad",
+   "sort": 11,
+   "legacy_url": "https://benetice.net/profil-zadavatele-a-verejne-zakazky/",
+   "body": ""
+  },
+  {
+   "slug": "povinne-zverejnovane-informace",
+   "title": "Povinně zveřejňované informace",
+   "section": "urad",
+   "sort": 12,
+   "legacy_url": "https://benetice.net/povinne-zverejnovane-informace/",
+   "body": ""
+  },
+  {
+   "slug": "jednaci-rad-obce",
+   "title": "Jednací řád obce",
+   "section": "urad",
+   "sort": 13,
+   "legacy_url": "https://benetice.net/jednaci-rad-obce/",
+   "body": ""
+  },
+  {
+   "slug": "o-obci",
+   "title": "O obci",
+   "section": "obec",
+   "sort": 14,
+   "legacy_url": "https://benetice.net/o-obci/",
+   "body": "<p>Benetice najdete 10 km severně od města Třebíč ve výšce 566 m nad mořem. Správní obvod obce s rozšířenou působností – město Třebíč. Katastrální území má rozlohu 491 ha a spolu s místní částí Věstoňovice žije v obci necelých 200 obyvatel. Benetice měly vlastní samosprávu až do roku 1978. Poté byla obec integrována pod MNV Svatoslav. Od roku 1990 má obec opět samosprávu vlastní. Hlavní dominantu Benetic tvoří kostel sv. Marka, vystavěný v letech 1853–1859. Ráz krajiny je členitý, kopcovitý s rozptýlenými žulosyenitovými ostrůvky a balvanitými útvary. Zeměpisné souřadnice 49.2976369 N, 15.8673328 E.</p>"
+  },
+  {
+   "slug": "zivot-v-obci",
+   "title": "Život v obci",
+   "section": "zivot",
+   "sort": 15,
+   "legacy_url": "https://benetice.net/zivot-v-obci/",
+   "body": ""
+  },
+  {
+   "slug": "hasici-benetice",
+   "title": "Hasiči Benetice",
+   "section": "zivot",
+   "sort": 16,
+   "legacy_url": "https://benetice.net/zivot-v-obci/hasici-benetice/",
+   "body": "<p>Sbor dobrovolných hasičů Benetice. Aktuality jednotky najdete na <a href=\"https://www.facebook.com/jsdhbenetice\">Facebooku JSDH Benetice</a>.</p>"
+  },
+  {
+   "slug": "knihovna",
+   "title": "Knihovna",
+   "section": "zivot",
+   "sort": 17,
+   "legacy_url": "https://benetice.net/zivot-v-obci/knihovna/",
+   "body": ""
+  },
+  {
+   "slug": "kostel-sv-marka",
+   "title": "Kostel sv. Marka a fara",
+   "section": "zivot",
+   "sort": 18,
+   "legacy_url": "https://benetice.net/zivot-v-obci/kostel-sv-marka/",
+   "body": "<p>Hlavní dominantu Benetic tvoří kostel sv. Marka, vystavěný v letech 1853–1859.</p>"
+  },
+  {
+   "slug": "rozpis-uklid",
+   "title": "Rozpis úklidu kostela",
+   "section": "zivot",
+   "sort": 19,
+   "legacy_url": "https://benetice.net/zivot-v-obci/kostel-sv-marka/rozpis-uklid/",
+   "body": ""
+  },
+  {
+   "slug": "zpravodaj-obce",
+   "title": "Zpravodaj obce",
+   "section": "zivot",
+   "sort": 20,
+   "legacy_url": "https://benetice.net/zivot-v-obci/zpravodaj-obce-benetice/",
+   "body": ""
+  },
+  {
+   "slug": "kronika-obce",
+   "title": "Kronika obce",
+   "section": "zivot",
+   "sort": 21,
+   "legacy_url": "https://benetice.net/kronika-obce-benetice/",
+   "body": ""
+  },
+  {
+   "slug": "zs-benetice",
+   "title": "ZŠ Benetice",
+   "section": "zs",
+   "sort": 22,
+   "legacy_url": "https://benetice.net/zs-benetice/",
+   "body": ""
+  },
+  {
+   "slug": "zs-zakladni-informace",
+   "title": "Základní informace",
+   "section": "zs",
+   "sort": 23,
+   "legacy_url": "https://benetice.net/zs-benetice/zakladni-informace/",
+   "body": ""
+  }
+ ],
+ "notices": []
+}

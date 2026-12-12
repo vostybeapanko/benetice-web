@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="bene-root" content="">
+<title>Aktuality – Obec Benetice</title>
+<meta name="description" content="Aktuality a oznámení obce Benetice.">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/vendor/supabase.js" defer></script>
+<script src="assets/vendor/purify.min.js" defer></script>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/layout.js" defer></script>
+<script src="assets/js/list.js" defer></script>
+</head>
+<body>
+<div id="top"></div>
+<main id="obsah">
+<div class="wrap">
+  <p class="crumbs"><a href="index.html">Úvod</a> / <span id="crumb">Aktuality</span></p>
+  <div class="cols">
+    <section>
+      <h1 id="h1">Aktuality</h1>
+      <nav class="filters" id="filters" aria-label="Rubriky"></nav>
+      <ul class="posts" id="list"><li class="loading">Načítám…</li></ul>
+      <nav class="pager" id="pager" aria-label="Stránkování"></nav>
+    </section>
+    <aside class="aside">
+      <section><h3>Hledat v aktualitách</h3>
+        <form id="search"><input name="q" type="search" placeholder="Název příspěvku" style="width:100%;padding:10px;font:inherit;border:1px solid var(--line)"></form>
+      </section>
+    </aside>
+  </div>
+</div>
+</main>
+<div id="foot"></div>
+</body>
+</html>

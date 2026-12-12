@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="bene-root" content="../">
+<title>Správa webu – Obec Benetice</title>
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/vendor/quill.snow.css">
+<link rel="stylesheet" href="admin.css">
+<script src="../assets/vendor/supabase.js" defer></script>
+<script src="../assets/vendor/purify.min.js" defer></script>
+<script src="../assets/vendor/quill.js" defer></script>
+<script src="../assets/js/config.js" defer></script>
+<script src="admin.js" defer></script>
+</head>
+<body class="adm">
+<header class="adm-top">
+  <a href="../" class="brand"><img src="../assets/img/logo.svg" alt="Benetice" width="44" height="43"></a>
+  <span class="adm-title">Správa webu</span>
+  <span class="adm-user" id="who"></span>
+  <button class="btn ghost" id="logout" hidden>Odhlásit</button>
+</header>
+
+<main id="view" class="adm-main"><p class="loading">Načítám…</p></main>
+
+<!-- šablony obrazovek -->
+<template id="t-noconfig">
+  <section class="card narrow">
+    <h1>Portál není napojený</h1>
+    <p>Doplň adresu a veřejný klíč Supabase do <code>assets/js/config.js</code> (postup je v README).</p>
+  </section>
+</template>
+
+<template id="t-login">
+  <form class="card narrow" id="f-login">
+    <h1>Přihlášení</h1>
+    <label>E-mail<input type="email" name="email" autocomplete="username" required></label>
+    <label>Heslo<input type="password" name="password" autocomplete="current-password" required></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">Pokračovat</button>
+    <p class="small"><a href="#" id="forgot">Zapomenuté heslo</a></p>
+  </form>
+</template>
+
+<template id="t-enroll">
+  <form class="card narrow" id="f-enroll">
+    <h1>Nastavení ověření ve dvou krocích</h1>
+    <ol class="steps">
+      <li>Do telefonu si nainstaluj aplikaci <b>Google Authenticator</b>, <b>Microsoft Authenticator</b> nebo jinou podobnou.</li>
+      <li>V aplikaci zvol „Přidat účet“ a naskenuj tento kód:</li>
+    </ol>
+    <div class="qr" id="qr"></div>
+    <p class="small">Nejde skenovat? Zadej ručně klíč: <code id="secret"></code></p>
+    <label>3. Opiš 6místný kód z aplikace<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">Ověřit a dokončit</button>
+  </form>
+</template>
+
+<template id="t-verify">
+  <form class="card narrow" id="f-verify">
+    <h1>Ověřovací kód</h1>
+    <p>Otevři v telefonu ověřovací aplikaci a opiš 6místný kód pro <b>Benetice</b>.</p>
+    <label>Kód<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required autofocus></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">Přihlásit</button>
+  </form>
+</template>
+
+<template id="t-reset">
+  <form class="card narrow" id="f-reset">
+    <h1>Nové heslo</h1>
+    <label>Nové heslo (min. 10 znaků)<input type="password" name="password" minlength="10" autocomplete="new-password" required></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">Uložit heslo</button>
+  </form>
+</template>
+
+<template id="t-denied">
+  <section class="card narrow">
+    <h1>Bez oprávnění</h1>
+    <p>Tento účet není mezi správci webu. Požádej správce, ať tě přidá.</p>
+  </section>
+</template>
+
+<template id="t-app">
+  <nav class="tabs" id="tabs">
+    <button data-tab="posts" class="on">Aktuality</button>
+    <button data-tab="notices">Úřední deska</button>
+    <button data-tab="pages">Stránky</button>
+  </nav>
+  <section id="pane"></section>
+</template>
+</body>
+</html>
