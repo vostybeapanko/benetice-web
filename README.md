@@ -48,6 +48,14 @@ python3 tools/import-wp.py benetice-export  # zkopíruje média do media/, vytvo
 ```
 `supabase/import.sql` spusť v SQL Editoru, složku `media/` commitni do repa. Import lze pouštět opakovaně (aktualizuje podle adresy příspěvku).
 
+## Správci webu
+
+V adminu je záložka **Správci**: pozvání nového správce e-mailem, přejmenování, reset 2FA (nový telefon) a odebrání. Běží přes Edge Function `supabase/functions/admins` (servisní klíč je jen na serveru, volat ji smí pouze správce ověřený 2FA). Záložka **Můj účet** slouží ke změně hesla.
+
+## Archiv ze starého webu
+
+Obsah převzatý z WordPressu je v `data/seed.json` (a soubory v `media/`). Web ho spojuje s databází: co správce v adminu upraví, uloží se do databáze a má přednost; smazání archivního příspěvku ho v databázi označí jako skrytý.
+
 ## Jak funguje 2FA
 
 * Přihlášení e-mailem a heslem → při prvním přihlášení se zobrazí QR kód pro Google/Microsoft Authenticator → od té doby se vždy chce 6místný kód.

@@ -190,7 +190,7 @@
     tabs.addEventListener("click", (e) => {
       const b = e.target.closest("button"); if (!b) return;
       tabs.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
-      ({ posts: postsList, notices: noticesList, pages: pagesList })[b.dataset.tab]();
+      ({ posts: postsList, notices: noticesList, pages: pagesList, admins: adminsList, account: accountView })[b.dataset.tab]();
     });
     postsList();
   }
@@ -381,6 +381,72 @@
       const { error } = await sb.from("pages").upsert({ slug, section: p.section, sort: p.sort, legacy_url: p.legacy_url || null, title: e.target.title.value.trim(), body: DOMPurify.sanitize(html, { ADD_TAGS: ["iframe"], ADD_ATTR: ["allowfullscreen", "frameborder", "target"] }) }, { onConflict: "slug" });
       if (error) return fail(error);
       $("#err").innerHTML = '<span class="ok">Uloženo.</span>';
+    });
+  }
+
+  // --- správci (přes Edge Function "admins", běží se servisním klíčem na serveru) ---
+  async function adminsApi(body) {
+    const { data, error } = await sb.functions.invoke("admins", { body });
+    if (error) {
+      let msg = error.message;
+      try { msg = (await error.context.json()).error || msg; } catch (_) {}
+      throw new Error(msg);
+    }
+    return data;
+  }
+
+  async function adminsList() {
+    pane().innerHTML = `
+      <form class="card" id="inv" style="margin-bottom:20px">
+        <h2 style="font-size:22px">Pozvat správce</h2>
+        <div class="bar" style="margin:0"><input name="name" placeholder="Jméno (např. Starostka)" style="max-width:220px"><input name="email" type="email" required placeholder="e-mail" style="max-width:280px"><button class="btn" type="submit">Poslat pozvánku</button></div>
+        <p class="small" style="margin:8px 0 0">Na e-mail přijde odkaz, kde si nastaví heslo a pak ověření ve dvou krocích.</p>
+        <p class="err" id="err"></p>
+      </form>
+      <div id="tbl" class="loading">Načítám…</div>`;
+    $("#inv").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const f = e.target, btn = f.querySelector("button"); btn.disabled = true;
+      try { await adminsApi({ action: "invite", email: f.email.value, name: f.name.value.trim(), redirectTo: location.href.split("#")[0] }); f.reset(); $("#err").innerHTML = '<span class="ok">Pozvánka odeslána.</span>'; adminsList(); }
+      catch (er) { fail(er); }
+      btn.disabled = false;
+    });
+    let list;
+    try { list = (await adminsApi({ action: "list" })).admins; } catch (er) { $("#tbl").textContent = czErr(er); return; }
+    $("#tbl").outerHTML = `<table class="rows"><thead><tr><th>Jméno</th><th>E-mail</th><th>Stav</th><th></th></tr></thead><tbody>${
+      list.map((a) => `<tr data-id="${esc(a.user_id)}"><td>${esc(a.name || "—")}${a.me ? ' <span class="tag">ty</span>' : ""}</td><td>${esc(a.email)}</td>
+        <td>${a.invited ? '<span class="tag draft">Pozván</span>' : a.mfa ? '<span class="tag">2FA aktivní</span>' : '<span class="tag draft">Bez 2FA</span>'}</td>
+        <td style="text-align:right;white-space:nowrap"><button class="btn ghost" data-a="rename">Přejmenovat</button> <button class="btn ghost" data-a="reset_mfa">Reset 2FA</button>${a.me ? "" : ' <button class="btn danger" data-a="remove">Odebrat</button>'}</td></tr>`).join("")
+    }</tbody></table>`;
+    pane().querySelectorAll("button[data-a]").forEach((b) => (b.onclick = async () => {
+      const id = b.closest("tr").dataset.id, a = b.dataset.a;
+      try {
+        if (a === "rename") { const n = prompt("Nové jméno:"); if (n === null) return; await adminsApi({ action: "rename", user_id: id, name: n }); }
+        if (a === "reset_mfa" && confirm("Zrušit ověření ve dvou krocích? Při dalším přihlášení si ho správce nastaví znovu (např. nový telefon).")) await adminsApi({ action: "reset_mfa", user_id: id });
+        if (a === "remove" && confirm("Opravdu odebrat tohoto správce? Jeho účet bude smazán.")) await adminsApi({ action: "remove", user_id: id });
+        adminsList();
+      } catch (er) { alert(czErr(er)); }
+    }));
+  }
+
+  // --- můj účet: změna hesla ---
+  function accountView() {
+    pane().innerHTML = `
+      <form class="card" id="pw" style="max-width:440px">
+        <h2 style="font-size:22px">Změna hesla</h2>
+        <label>Nové heslo (min. 10 znaků)<input type="password" name="password" minlength="10" autocomplete="new-password" required></label>
+        <label>Nové heslo znovu<input type="password" name="password2" minlength="10" autocomplete="new-password" required></label>
+        <p class="err" id="err"></p>
+        <button class="btn" type="submit">Změnit heslo</button>
+        <p class="small" style="margin-top:16px">Nový telefon pro ověřovací kódy: požádej jiného správce o „Reset 2FA“ v záložce Správci, při dalším přihlášení naskenuješ nový QR kód.</p>
+      </form>`;
+    $("#pw").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const f = e.target;
+      if (f.password.value !== f.password2.value) return fail("Hesla se neshodují.");
+      const { error } = await sb.auth.updateUser({ password: f.password.value });
+      if (error) return fail(error);
+      f.reset(); $("#err").innerHTML = '<span class="ok">Heslo změněno.</span>';
     });
   }
 
