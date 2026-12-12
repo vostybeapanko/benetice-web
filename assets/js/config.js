@@ -6,3 +6,8 @@ window.BENE_CONFIG = {
   supabaseAnonKey: "sb_publishable_mZz7xrXyPfgKaGW3fwnMZg_S7jJ8dvi",
   perPage: 10,
 };
+
+// Odkaz z e-mailu (pozvánka, obnova hesla) může dorazit na úvodní stránku – předáme ho do adminu.
+if (/type=(invite|recovery|magiclink|signup)/.test(location.hash) && !/\/admin\/?$/.test(location.pathname)) {
+  location.replace(location.pathname.replace(/[^/]*$/, "") + "admin/" + location.hash);
+}
