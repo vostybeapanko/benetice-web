@@ -126,7 +126,7 @@
    "section": "urad",
    "sort": 1,
    "legacy_url": "https://benetice.net/urad-a-samosprava/uredni-deska/",
-   "body": ""
+   "body": "<p>Elektronická úřední deska obce Benetice podle § 26 zákona č. 500/2004 Sb., správního řádu. Fyzická úřední deska je umístěna u budovy obecního úřadu, Benetice 46.</p>"
   },
   {
    "slug": "zastupitelstvo-obce",
@@ -150,7 +150,7 @@
    "section": "urad",
    "sort": 4,
    "legacy_url": "https://benetice.net/urad-a-samosprava/vyhlasky-a-narizeni/",
-   "body": ""
+   "body": "<p>Obecně závazné vyhlášky a nařízení obce Benetice. Od 1. 1. 2021 se právní předpisy obcí vyhlašují ve <a href=\"https://sbirkapp.gov.cz/\">Sbírce právních předpisů územních samosprávných celků</a>, kde je najdete v úplném znění.</p>\n<p><mark class=\"todo\">K doplnění: seznam platných vyhlášek (přenese se ze starého webu).</mark></p>"
   },
   {
    "slug": "rozpocet-obce",
@@ -158,7 +158,7 @@
    "section": "urad",
    "sort": 5,
    "legacy_url": "https://benetice.net/urad-a-samosprava/rozpocet_obce/",
-   "body": ""
+   "body": "<p>Obec zveřejňuje rozpočtové dokumenty podle zákona č. 250/2000 Sb., o rozpočtových pravidlech územních rozpočtů:</p>\n<ul>\n<li><strong>Návrh rozpočtu a návrh střednědobého výhledu</strong> nejméně 15 dnů před projednáním v zastupitelstvu (zde a na úřední desce).</li>\n<li><strong>Schválený rozpočet a střednědobý výhled</strong> do 30 dnů od schválení.</li>\n<li><strong>Rozpočtová opatření</strong> do 30 dnů od schválení.</li>\n<li><strong>Návrh závěrečného účtu</strong> se zprávou o výsledku přezkoumání hospodaření nejméně 15 dnů před projednáním a <strong>schválený závěrečný účet</strong> do 30 dnů od schválení.</li>\n</ul>\n<p>Do listinné podoby dokumentů lze nahlédnout na obecním úřadě v úředních hodinách.</p>\n<p>Podrobné údaje o hospodaření obce: <a href=\"https://monitor.statnipokladna.cz/ucetni-jednotka/00375381\">Monitor státní pokladny – Obec Benetice</a>. Smlouvy zveřejňované podle zákona o registru smluv: <a href=\"https://smlouvy.gov.cz/\">Registr smluv</a>.</p>\n<h2>Dokumenty</h2>\n<p><mark class=\"todo\">K doplnění: rozpočet, střednědobý výhled, rozpočtová opatření a závěrečné účty (PDF) – nahrají se při přenosu obsahu ze starého webu.</mark></p>"
   },
   {
    "slug": "rozpocet-zs",
@@ -194,11 +194,11 @@
   },
   {
    "slug": "gdpr",
-   "title": "GDPR",
+   "title": "Ochrana osobních údajů (GDPR)",
    "section": "urad",
    "sort": 10,
    "legacy_url": "https://benetice.net/urad-a-samosprava/gdpr/",
-   "body": ""
+   "body": "<p>Obec Benetice zpracovává osobní údaje v souladu s nařízením Evropského parlamentu a Rady (EU) 2016/679 (GDPR) a zákonem č. 110/2019 Sb., o zpracování osobních údajů.</p>\n<h2>Správce osobních údajů</h2>\n<p>Obec Benetice, Benetice 46, 675 06 Benetice, IČO 00375381, datová schránka cxxavch, e-mail <a href=\"mailto:ou.benetice@seznam.cz\">ou.benetice@seznam.cz</a>.</p>\n<h2>Pověřenec pro ochranu osobních údajů</h2>\n<p><mark class=\"todo\">K doplnění: jméno nebo název pověřence, e-mail a telefon (obec má povinnost pověřence jmenovat a jeho kontakt zveřejnit).</mark></p>\n<h2>Proč a jak údaje zpracováváme</h2>\n<p>Osobní údaje zpracováváme především k plnění právních povinností obce a při výkonu veřejné moci (např. evidence obyvatel, místní poplatky, správní řízení, vyřizování žádostí a podání). Údaje uchováváme po dobu stanovenou zákonem a spisovým a skartačním plánem obce.</p>\n<h2>Vaše práva</h2>\n<p>Máte právo na přístup ke svým osobním údajům, na jejich opravu nebo výmaz, na omezení zpracování, právo vznést námitku a právo podat stížnost u Úřadu pro ochranu osobních údajů (<a href=\"https://uoou.gov.cz\">www.uoou.gov.cz</a>). Žádost můžete podat na kontaktech obce uvedených výše.</p>\n<h2>Cookies a měření návštěvnosti</h2>\n<p>Tyto stránky nepoužívají analytické ani reklamní cookies a návštěvnost neměří. Ukládá se pouze to, co je nezbytné pro přihlášení správců webu. Vložený informační kanál Munipolis provozuje společnost Munipolis s.r.o. podle vlastních zásad.</p>"
   },
   {
    "slug": "profil-zadavatele",
@@ -206,7 +206,7 @@
    "section": "urad",
    "sort": 11,
    "legacy_url": "https://benetice.net/profil-zadavatele-a-verejne-zakazky/",
-   "body": ""
+   "body": "<p>Veřejné zakázky obce Benetice se uveřejňují na profilu zadavatele podle zákona č. 134/2016 Sb., o zadávání veřejných zakázek.</p>\n<p><mark class=\"todo\">K doplnění: odkaz na profil zadavatele obce (např. Tender arena / Věstník veřejných zakázek).</mark></p>"
   },
   {
    "slug": "povinne-zverejnovane-informace",
@@ -214,7 +214,7 @@
    "section": "urad",
    "sort": 12,
    "legacy_url": "https://benetice.net/povinne-zverejnovane-informace/",
-   "body": ""
+   "body": "<p>Informace zveřejňované podle § 5 odst. 1 a 2 zákona č. 106/1999 Sb., o svobodném přístupu k informacím, ve struktuře podle přílohy č. 1 vyhlášky č. 515/2020 Sb.</p>\n<h2>1. Název</h2>\n<p>Obec Benetice</p>\n<h2>2. Důvod a způsob založení</h2>\n<p>Obec Benetice je územním samosprávným celkem, veřejnoprávní korporací s vlastním majetkem, která vystupuje v právních vztazích svým jménem a nese odpovědnost z nich vyplývající. Postavení, působnost a orgány obce upravuje zákon č. 128/2000 Sb., o obcích (obecní zřízení). Obec pečuje o všestranný rozvoj svého území a o potřeby svých občanů (samostatná působnost) a v rozsahu stanoveném zákony vykonává státní správu (přenesená působnost). Samosprávu má obec Benetice opět od roku 1990.</p>\n<h2>3. Organizační struktura</h2>\n<ul>\n<li><strong>Zastupitelstvo obce</strong> – nejvyšší orgán obce, rozhoduje ve věcech samostatné působnosti. <a href=\"stranka.html?s=zastupitelstvo-obce\">Členové zastupitelstva</a></li>\n<li><strong>Starostka</strong> – zastupuje obec navenek, stojí v čele obecního úřadu.</li>\n<li><strong>Místostarosta</strong> – zastupuje starostku v době její nepřítomnosti.</li>\n<li><strong>Finanční výbor a kontrolní výbor</strong> – výbory zastupitelstva zřízené podle § 117 zákona o obcích.</li>\n<li><strong>Obecní úřad</strong> – tvoří jej starostka, místostarosta a případní zaměstnanci obce.</li>\n</ul>\n<h2>4. Kontaktní spojení</h2>\n<h3>4.1 Kontaktní poštovní adresa</h3>\n<p>Obecní úřad Benetice, Benetice 46, 675 06 Benetice</p>\n<h3>4.2 Adresa úřadovny pro osobní návštěvu</h3>\n<p>Obecní úřad Benetice, Benetice 46, 675 06 Benetice</p>\n<h3>4.3 Úřední hodiny</h3>\n<p>pátek 17:00–18:00, mimo úřední hodiny po telefonické domluvě</p>\n<h3>4.4 Telefonní čísla</h3>\n<p>Starostka: <a href=\"tel:+420725101306\">+420 725 101 306</a></p>\n<h3>4.5 Adresa internetových stránek</h3>\n<p><a href=\"https://benetice.net\">https://benetice.net</a></p>\n<h3>4.6 Adresa podatelny</h3>\n<p>Obecní úřad Benetice, Benetice 46, 675 06 Benetice (v úředních hodinách)</p>\n<h3>4.7 Elektronická adresa podatelny</h3>\n<p><a href=\"mailto:ou.benetice@seznam.cz\">ou.benetice@seznam.cz</a></p>\n<h3>4.8 Datová schránka</h3>\n<p>cxxavch</p>\n<h2>5. Případné platby lze poukázat</h2>\n<p>Komerční banka, pobočka Třebíč, č. ú. 14421711/0100. Jako variabilní symbol uveďte číslo popisné nebo symbol sdělený obecním úřadem.</p>\n<h2>6. IČO</h2>\n<p>00375381</p>\n<h2>7. DIČ</h2>\n<p><mark class=\"todo\">K doplnění: DIČ obce, případně „Obec není plátcem DPH“.</mark></p>\n<h2>8. Dokumenty</h2>\n<h3>8.1 Seznamy hlavních dokumentů</h3>\n<ul>\n<li><a href=\"stranka.html?s=uzemni-plan-obce\">Územní plán obce</a></li>\n<li><a href=\"stranka.html?s=jednaci-rad-obce\">Jednací řád zastupitelstva</a></li>\n<li><a href=\"stranka.html?s=zasedani-zo\">Zápisy a usnesení ze zasedání zastupitelstva</a></li>\n<li><a href=\"stranka.html?s=vyhlasky-a-narizeni\">Obecně závazné vyhlášky a nařízení</a></li>\n</ul>\n<h3>8.2 Rozpočet</h3>\n<p>Schválený rozpočet, střednědobý výhled rozpočtu, rozpočtová opatření a závěrečné účty jsou zveřejněny na stránce <a href=\"stranka.html?s=rozpocet-obce\">Rozpočet obce</a>. Rozepsané údaje o hospodaření obce najdete také v aplikaci Ministerstva financí <a href=\"https://monitor.statnipokladna.cz/ucetni-jednotka/00375381\">Monitor státní pokladny</a>.</p>\n<h2>9. Žádosti o informace</h2>\n<p>Žádost o informaci podle zákona č. 106/1999 Sb. lze podat ústně v úředních hodinách, písemně na adresu obecního úřadu, elektronicky na <a href=\"mailto:ou.benetice@seznam.cz\">ou.benetice@seznam.cz</a> nebo datovou schránkou cxxavch. Z žádosti musí být zřejmé, kterému povinnému subjektu je určena, že se žadatel domáhá poskytnutí informace podle tohoto zákona, a musí obsahovat jméno, příjmení, datum narození a adresu žadatele (u právnické osoby název, IČO a adresu sídla). Informace se poskytuje nejpozději do 15 dnů od přijetí žádosti; ze závažných důvodů lze lhůtu prodloužit nejvýše o 10 dní.</p>\n<h2>10. Příjem podání a podnětů</h2>\n<p>Podání, podněty a stížnosti lze činit ústně v úředních hodinách, písemně na adresu obecního úřadu, elektronicky na <a href=\"mailto:ou.benetice@seznam.cz\">ou.benetice@seznam.cz</a> nebo datovou schránkou cxxavch.</p>\n<h2>11. Předpisy</h2>\n<h3>11.1 Nejdůležitější používané předpisy</h3>\n<ul>\n<li>zákon č. 128/2000 Sb., o obcích (obecní zřízení)</li>\n<li>zákon č. 106/1999 Sb., o svobodném přístupu k informacím</li>\n<li>zákon č. 250/2000 Sb., o rozpočtových pravidlech územních rozpočtů</li>\n<li>zákon č. 500/2004 Sb., správní řád</li>\n<li>zákon č. 99/2019 Sb., o přístupnosti internetových stránek a mobilních aplikací</li>\n<li>nařízení (EU) 2016/679 (GDPR) a zákon č. 110/2019 Sb., o zpracování osobních údajů</li>\n</ul>\n<p>Platné znění předpisů najdete v systému <a href=\"https://www.e-sbirka.cz/\">e-Sbírka</a>.</p>\n<h3>11.2 Vydané právní předpisy</h3>\n<p>Obecně závazné vyhlášky a nařízení obce jsou na stránce <a href=\"stranka.html?s=vyhlasky-a-narizeni\">Vyhlášky a nařízení</a> a ve <a href=\"https://sbirkapp.gov.cz/\">Sbírce právních předpisů územních samosprávných celků</a>.</p>\n<h2>12. Úhrady za poskytování informací</h2>\n<h3>12.1 Sazebník úhrad za poskytování informací</h3>\n<p><mark class=\"todo\">K doplnění: sazebník úhrad (nebo „Obec za poskytování informací úhradu nepožaduje“).</mark></p>\n<h3>12.2 Usnesení nadřízených orgánů o výši úhrad za poskytnutí informací</h3>\n<p>Obec neobdržela žádné rozhodnutí nadřízeného orgánu o výši úhrady.</p>\n<h2>13. Licenční smlouvy</h2>\n<h3>13.1 Vzory licenčních smluv</h3>\n<p>Obec neposkytuje informace na základě licenčních smluv.</p>\n<h3>13.2 Výhradní licence</h3>\n<p>Obec neposkytla žádnou výhradní licenci.</p>\n<h2>14. Výroční zpráva podle zákona o svobodném přístupu k informacím</h2>\n<p>Výroční zprávu o poskytování informací za předchozí kalendářní rok obec zveřejňuje vždy do 1. března. <mark class=\"todo\">K doplnění: výroční zprávy (PDF) za poslední roky.</mark></p>"
   },
   {
    "slug": "jednaci-rad-obce",
@@ -225,10 +225,18 @@
    "body": ""
   },
   {
+   "slug": "prohlaseni-o-pristupnosti",
+   "title": "Prohlášení o přístupnosti",
+   "section": "urad",
+   "sort": 14,
+   "legacy_url": "https://benetice.net/prohlaseni-o-pristupnosti/",
+   "body": "<p>Obec Benetice se zavazuje zpřístupnit své internetové stránky v souladu se zákonem č. 99/2019 Sb., o přístupnosti internetových stránek a mobilních aplikací, kterým se provádí směrnice Evropského parlamentu a Rady (EU) 2016/2102.</p>\n<p>Toto prohlášení se vztahuje na internetové stránky <a href=\"https://benetice.net\">benetice.net</a>.</p>\n<h2>Stav souladu</h2>\n<p>Tyto internetové stránky jsou <strong>částečně v souladu</strong> se zákonem č. 99/2019 Sb. a s normou EN 301 549 (WCAG 2.1 na úrovni AA), a to kvůli nesouladům uvedeným níže.</p>\n<h2>Nepřístupný obsah</h2>\n<ul>\n<li>Některé dokumenty převzaté z původních stránek (zejména naskenované PDF a plakáty ve formě obrázku) nemají textovou podobu. Obsah těchto dokumentů vám na požádání rádi přečteme nebo pošleme v textové podobě.</li>\n<li>Vložený informační kanál Munipolis a odkazy na Facebook a fotogalerii Rajče provozují třetí strany, obec jejich přístupnost neovlivní.</li>\n</ul>\n<h2>Vypracování prohlášení</h2>\n<p>Prohlášení bylo vypracováno dne 12. 12. 2026 na základě vlastního posouzení provedeného obcí. Prohlášení bude přezkoumáno nejméně jednou ročně.</p>\n<h2>Zpětná vazba a kontakty</h2>\n<p>Pokud narazíte na problém s přístupností nebo potřebujete obsah v jiné podobě, napište na <a href=\"mailto:ou.benetice@seznam.cz\">ou.benetice@seznam.cz</a>, zavolejte na <a href=\"tel:+420725101306\">725 101 306</a> nebo pošlete zprávu do datové schránky cxxavch. Odpovíme bez zbytečného odkladu.</p>\n<h2>Postupy pro vymáhání</h2>\n<p>Pokud nebudete s vyřízením spokojeni, můžete se obrátit na Digitální a informační agenturu, která dohlíží na dodržování zákona o přístupnosti: <a href=\"https://www.dia.gov.cz\">www.dia.gov.cz</a>.</p>"
+  },
+  {
    "slug": "o-obci",
    "title": "O obci",
    "section": "obec",
-   "sort": 14,
+   "sort": 15,
    "legacy_url": "https://benetice.net/o-obci/",
    "body": "<p>Benetice najdete 10 km severně od města Třebíč ve výšce 566 m nad mořem. Správní obvod obce s rozšířenou působností – město Třebíč. Katastrální území má rozlohu 491 ha a spolu s místní částí Věstoňovice žije v obci necelých 200 obyvatel. Benetice měly vlastní samosprávu až do roku 1978. Poté byla obec integrována pod MNV Svatoslav. Od roku 1990 má obec opět samosprávu vlastní. Hlavní dominantu Benetic tvoří kostel sv. Marka, vystavěný v letech 1853–1859. Ráz krajiny je členitý, kopcovitý s rozptýlenými žulosyenitovými ostrůvky a balvanitými útvary. Zeměpisné souřadnice 49.2976369 N, 15.8673328 E.</p>"
   },
@@ -236,7 +244,7 @@
    "slug": "zivot-v-obci",
    "title": "Život v obci",
    "section": "zivot",
-   "sort": 15,
+   "sort": 16,
    "legacy_url": "https://benetice.net/zivot-v-obci/",
    "body": ""
   },
@@ -244,7 +252,7 @@
    "slug": "hasici-benetice",
    "title": "Hasiči Benetice",
    "section": "zivot",
-   "sort": 16,
+   "sort": 17,
    "legacy_url": "https://benetice.net/zivot-v-obci/hasici-benetice/",
    "body": "<p>Sbor dobrovolných hasičů Benetice. Aktuality jednotky najdete na <a href=\"https://www.facebook.com/jsdhbenetice\">Facebooku JSDH Benetice</a>.</p>"
   },
@@ -252,7 +260,7 @@
    "slug": "knihovna",
    "title": "Knihovna",
    "section": "zivot",
-   "sort": 17,
+   "sort": 18,
    "legacy_url": "https://benetice.net/zivot-v-obci/knihovna/",
    "body": ""
   },
@@ -260,7 +268,7 @@
    "slug": "kostel-sv-marka",
    "title": "Kostel sv. Marka a fara",
    "section": "zivot",
-   "sort": 18,
+   "sort": 19,
    "legacy_url": "https://benetice.net/zivot-v-obci/kostel-sv-marka/",
    "body": "<p>Hlavní dominantu Benetic tvoří kostel sv. Marka, vystavěný v letech 1853–1859.</p>"
   },
@@ -268,7 +276,7 @@
    "slug": "rozpis-uklid",
    "title": "Rozpis úklidu kostela",
    "section": "zivot",
-   "sort": 19,
+   "sort": 20,
    "legacy_url": "https://benetice.net/zivot-v-obci/kostel-sv-marka/rozpis-uklid/",
    "body": ""
   },
@@ -276,7 +284,7 @@
    "slug": "zpravodaj-obce",
    "title": "Zpravodaj obce",
    "section": "zivot",
-   "sort": 20,
+   "sort": 21,
    "legacy_url": "https://benetice.net/zivot-v-obci/zpravodaj-obce-benetice/",
    "body": ""
   },
@@ -284,7 +292,7 @@
    "slug": "kronika-obce",
    "title": "Kronika obce",
    "section": "zivot",
-   "sort": 21,
+   "sort": 22,
    "legacy_url": "https://benetice.net/kronika-obce-benetice/",
    "body": ""
   },
@@ -292,7 +300,7 @@
    "slug": "zs-benetice",
    "title": "ZŠ Benetice",
    "section": "zs",
-   "sort": 22,
+   "sort": 23,
    "legacy_url": "https://benetice.net/zs-benetice/",
    "body": ""
   },
@@ -300,7 +308,7 @@
    "slug": "zs-zakladni-informace",
    "title": "Základní informace",
    "section": "zs",
-   "sort": 23,
+   "sort": 24,
    "legacy_url": "https://benetice.net/zs-benetice/zakladni-informace/",
    "body": ""
   }

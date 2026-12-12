@@ -17,7 +17,8 @@
       ["Profil zadavatele a veřejné zakázky", page("profil-zadavatele")],
       ["Povinně zveřejňované informace", page("povinne-zverejnovane-informace")],
       ["Jednací řád obce", page("jednaci-rad-obce")],
-      ["GDPR", page("gdpr")],
+      ["Ochrana osobních údajů (GDPR)", page("gdpr")],
+      ["Prohlášení o přístupnosti", page("prohlaseni-o-pristupnosti")],
     ]},
     { t: "Aktuality", href: R("aktuality.html") },
     { t: "Život v obci", sub: [
@@ -87,7 +88,7 @@
     </div>
     <div class="legal">
       <span>© ${new Date().getFullYear()} Obec Benetice</span>
-      <span><a href="${page("gdpr")}">Ochrana osobních údajů</a> · <a href="${page("povinne-zverejnovane-informace")}">Povinně zveřejňované informace</a> · <a href="${R("admin/")}">Správa webu</a></span>
+      <span><a href="${R("uredni-deska.html")}">Úřední deska</a> · <a href="${page("povinne-zverejnovane-informace")}">Povinně zveřejňované informace</a> · <a href="${page("gdpr")}">Ochrana osobních údajů</a> · <a href="${page("prohlaseni-o-pristupnosti")}">Prohlášení o přístupnosti</a> · <a href="${R("admin/")}">Správa webu</a></span>
     </div>
   </div></footer>`;
 

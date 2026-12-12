@@ -72,10 +72,11 @@ pages = [
     ("uzemni-plan-obce", "Územní plán obce", "urad", "/urad-a-samosprava/uzemni-plan-obce/", ""),
     ("kontakty", "Kontakty", "urad", "/urad-a-samosprava/kontakty/", CONTACT),
     ("krizove-rizeni", "Krizové řízení a ochrana obyvatelstva", "urad", "/urad-a-samosprava/krizove-rizeni/", ""),
-    ("gdpr", "GDPR", "urad", "/urad-a-samosprava/gdpr/", ""),
+    ("gdpr", "Ochrana osobních údajů (GDPR)", "urad", "/urad-a-samosprava/gdpr/", ""),
     ("profil-zadavatele", "Profil zadavatele a veřejné zakázky", "urad", "/profil-zadavatele-a-verejne-zakazky/", ""),
     ("povinne-zverejnovane-informace", "Povinně zveřejňované informace", "urad", "/povinne-zverejnovane-informace/", ""),
     ("jednaci-rad-obce", "Jednací řád obce", "urad", "/jednaci-rad-obce/", ""),
+    ("prohlaseni-o-pristupnosti", "Prohlášení o přístupnosti", "urad", "/prohlaseni-o-pristupnosti/", ""),
     ("o-obci", "O obci", "obec", "/o-obci/", f"<p>{ABOUT}</p>"),
     ("zivot-v-obci", "Život v obci", "zivot", "/zivot-v-obci/", ""),
     ("hasici-benetice", "Hasiči Benetice", "zivot", "/zivot-v-obci/hasici-benetice/",
@@ -90,7 +91,11 @@ pages = [
     ("zs-benetice", "ZŠ Benetice", "zs", "/zs-benetice/", ""),
     ("zs-zakladni-informace", "Základní informace", "zs", "/zs-benetice/zakladni-informace/", ""),
 ]
-pages = [dict(slug=s, title=t, section=sec, sort=i, legacy_url=B + p, body=b)
+OBSAH = ROOT / "tools" / "obsah"   # texty povinných stránek (zákonné náležitosti)
+def body_for(slug, default):
+    f = OBSAH / f"{slug}.html"
+    return f.read_text(encoding="utf-8").strip() if f.exists() else default
+pages = [dict(slug=s, title=t, section=sec, sort=i, legacy_url=B + p, body=body_for(s, b))
          for i, (s, t, sec, p, b) in enumerate(pages)]
 
 (ROOT / "data" / "seed.json").write_text(
@@ -114,3 +119,8 @@ for p in pages:
         + ") on conflict (slug) do nothing;")
 (ROOT / "supabase" / "seed.sql").write_text("\n".join(sql) + "\n", encoding="utf-8")
 print(len(posts), "příspěvků,", len(pages), "stránek")
+
+# 404.html – přesměrování starých adres
+m = {p["legacy_url"].replace(B, ""): p["slug"] for p in pages}
+tpl = (ROOT / "tools" / "404.template.html").read_text(encoding="utf-8")
+(ROOT / "404.html").write_text(tpl.replace("__PAGES__", json.dumps(m, ensure_ascii=False)), encoding="utf-8")
