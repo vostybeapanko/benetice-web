@@ -1,5 +1,10 @@
 // Společná hlavička a patička pro všechny veřejné stránky.
 (function () {
+  // Odkaz z e-mailu (pozvánka, obnova hesla) může dorazit na úvod – předáme ho do adminu.
+  if (/type=(invite|recovery|magiclink|signup)/.test(location.hash)) {
+    location.replace(Bene.rootPath("admin/") + location.hash);
+    return;
+  }
   const R = (p) => Bene.rootPath(p);
   const page = (s) => R("stranka.html?s=" + s);
   const cat = (c) => R("aktuality.html?k=" + c);
