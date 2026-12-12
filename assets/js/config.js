@@ -2,7 +2,7 @@
 // "anon" klíč je veřejný (smí být v kódu) – zápis chrání pravidla v databázi + 2FA.
 // Dokud jsou prázdné, web běží z data/seed.json (náhled bez databáze).
 window.BENE_CONFIG = {
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  supabaseUrl: "https://cgebrcjtgyusurybuncq.supabase.co",
+  supabaseAnonKey: "sb_publishable_mZz7xrXyPfgKaGW3fwnMZg_S7jJ8dvi",
   perPage: 10,
 };

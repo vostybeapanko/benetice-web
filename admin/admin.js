@@ -20,7 +20,7 @@
 
   if (!C.supabaseUrl || !C.supabaseAnonKey) { show("t-noconfig"); return; }
   const sb = window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey, { auth: { persistSession: true, storageKey: "bene-admin" } });
-  let recovering = /type=recovery/.test(location.hash);
+  let recovering = /type=(recovery|invite)/.test(location.hash);  // pozvánka i obnova hesla -> nastavit heslo
 
   // ---------- odhlášení po 30 min nečinnosti ----------
   let idle;
@@ -195,26 +195,34 @@
     postsList();
   }
   const pane = () => $("#pane");
+  // Archiv převzatý ze starého webu (data/seed.json). Úpravou se z archivní položky stane záznam v databázi.
+  let archP = null;
+  const archive = () => (archP ||= fetch("../data/seed.json").then((r) => r.json()));
 
   // --- aktuality ---
   async function postsList(q = "") {
     pane().innerHTML = `<div class="bar"><button class="btn" id="new">+ Nová aktualita</button><input type="search" id="q" placeholder="Hledat podle názvu" value="${esc(q)}"></div><div id="tbl" class="loading">Načítám…</div>`;
     $("#new").onclick = () => postEdit(null);
     $("#q").onchange = (e) => postsList(e.target.value.trim());
-    let r = sb.from("posts").select("id,slug,title,category,status,published_at").order("published_at", { ascending: false }).limit(200);
-    if (q) r = r.ilike("title", `%${q}%`);
-    const { data, error } = await r;
+    const { data: db, error } = await sb.from("posts").select("id,slug,title,category,status,published_at").limit(5000);
     if (error) return ($("#tbl").textContent = czErr(error));
+    const inDb = new Set(db.map((p) => p.slug));
+    let data = [...db, ...(await archive()).posts.filter((p) => !inDb.has(p.slug)).map((p) => ({ ...p, id: "", arch: true }))];
+    if (q) { const n = q.toLowerCase(); data = data.filter((p) => p.title.toLowerCase().includes(n)); }
+    data.sort((a, b) => b.published_at.localeCompare(a.published_at));
+    data = data.slice(0, 300);
     $("#tbl").outerHTML = `<table class="rows"><thead><tr><th>Název</th><th>Rubrika</th><th>Datum</th><th>Stav</th></tr></thead><tbody>${
-      data.map((p) => `<tr class="click" data-id="${p.id}"><td>${esc(p.title)}</td><td>${esc(CATS[p.category] || p.category)}</td><td>${fmt(p.published_at)}</td>
+      data.map((p) => `<tr class="click" data-id="${p.id}" data-slug="${esc(p.slug)}"><td>${esc(p.title)}${p.arch ? ' <span class="tag">archiv</span>' : ""}</td><td>${esc(CATS[p.category] || p.category)}</td><td>${fmt(p.published_at)}</td>
         <td><span class="tag ${p.status === "draft" ? "draft" : ""}">${p.status === "draft" ? "Koncept" : new Date(p.published_at) > new Date() ? "Naplánováno" : "Zveřejněno"}</span></td></tr>`).join("")
     }</tbody></table>`;
-    pane().querySelectorAll("tr.click").forEach((tr) => (tr.onclick = () => postEdit(tr.dataset.id)));
+    pane().querySelectorAll("tr.click").forEach((tr) => (tr.onclick = () => postEdit(tr.dataset.id || null, tr.dataset.slug)));
   }
 
-  async function postEdit(id) {
+  async function postEdit(id, archSlug) {
     let p = { title: "", slug: "", category: "aktuality", status: "published", published_at: new Date().toISOString(), body: "", excerpt: "", cover_url: "" };
     if (id) { const { data } = await sb.from("posts").select("*").eq("id", id).single(); p = data; }
+    else if (archSlug) { const a = (await archive()).posts.find((x) => x.slug === archSlug); if (a) p = { ...p, ...a }; }
+    const isArch = async (slug) => (await archive()).posts.some((x) => x.slug === slug);
     pane().innerHTML = `
       <p><a href="#" id="back">← Zpět na seznam</a></p>
       <form class="editor" id="ed">
@@ -235,7 +243,7 @@
           </div>
           <p class="err" id="err"></p>
           <div class="actions"><button class="btn" type="submit">Uložit</button>
-            ${id ? `<a class="btn ghost" target="_blank" href="../clanek.html?s=${encodeURIComponent(p.slug)}">Zobrazit</a><button type="button" class="btn danger" id="del">Smazat</button>` : ""}</div>
+            ${id || archSlug ? `<a class="btn ghost" target="_blank" href="../clanek.html?s=${encodeURIComponent(p.slug)}">Zobrazit</a><button type="button" class="btn danger" id="del">Smazat</button>` : ""}</div>
         </div>
       </form>`;
     $("#back").onclick = (e) => { e.preventDefault(); postsList(); };
@@ -270,9 +278,12 @@
       $("#err").innerHTML = '<span class="ok">Uloženo.</span>';
       if (!id) postEdit(res.data.id);
     });
-    if (id) $("#del").onclick = async () => {
+    if (id || archSlug) $("#del").onclick = async () => {
       if (!confirm(`Opravdu smazat „${p.title}“?`)) return;
-      const { error } = await sb.from("posts").delete().eq("id", id);
+      // Archivní příspěvek nejde fyzicky smazat (je v repu) – v databázi se uloží jako skrytý.
+      let error;
+      if (await isArch(p.slug)) ({ error } = await sb.from("posts").upsert({ slug: p.slug, title: p.title, category: p.category, published_at: p.published_at, status: "draft" }, { onConflict: "slug" }));
+      else ({ error } = await sb.from("posts").delete().eq("id", id));
       if (error) return fail(error);
       postsList();
     };
@@ -335,8 +346,11 @@
   const SECT = { urad: "Obecní úřad", obec: "O obci", zivot: "Život v obci", zs: "ZŠ Benetice" };
   async function pagesList() {
     pane().innerHTML = `<div id="tbl" class="loading">Načítám…</div>`;
-    const { data, error } = await sb.from("pages").select("slug,title,section,updated_at").order("section").order("sort");
+    const { data: db, error } = await sb.from("pages").select("slug,title,section,sort,updated_at");
     if (error) return ($("#tbl").textContent = czErr(error));
+    const m = new Map((await archive()).pages.map((p) => [p.slug, { ...p, updated_at: null }]));
+    db.forEach((p) => m.set(p.slug, p));
+    const data = [...m.values()].sort((a, b) => a.sort - b.sort);
     $("#tbl").outerHTML = `<table class="rows"><thead><tr><th>Stránka</th><th>Sekce</th><th>Upraveno</th></tr></thead><tbody>${
       data.map((p) => `<tr class="click" data-slug="${esc(p.slug)}"><td>${esc(p.title)}</td><td>${esc(SECT[p.section] || "")}</td><td>${fmt(p.updated_at)}</td></tr>`).join("")
     }</tbody></table>`;
@@ -344,7 +358,8 @@
   }
 
   async function pageEdit(slug) {
-    const { data: p } = await sb.from("pages").select("*").eq("slug", slug).single();
+    let { data: p } = await sb.from("pages").select("*").eq("slug", slug).maybeSingle();
+    if (!p) p = (await archive()).pages.find((x) => x.slug === slug);
     pane().innerHTML = `
       <p><a href="#" id="back">← Zpět na stránky</a></p>
       <form id="ed">
@@ -363,7 +378,7 @@
     $("#ed").addEventListener("submit", async (e) => {
       e.preventDefault();
       const html = raw ? $("#raw").value : quill.root.innerHTML === "<p><br></p>" ? "" : quill.root.innerHTML;
-      const { error } = await sb.from("pages").update({ title: e.target.title.value.trim(), body: DOMPurify.sanitize(html, { ADD_TAGS: ["iframe"], ADD_ATTR: ["allowfullscreen", "frameborder", "target"] }) }).eq("slug", slug);
+      const { error } = await sb.from("pages").upsert({ slug, section: p.section, sort: p.sort, legacy_url: p.legacy_url || null, title: e.target.title.value.trim(), body: DOMPurify.sanitize(html, { ADD_TAGS: ["iframe"], ADD_ATTR: ["allowfullscreen", "frameborder", "target"] }) }, { onConflict: "slug" });
       if (error) return fail(error);
       $("#err").innerHTML = '<span class="ok">Uloženo.</span>';
     });

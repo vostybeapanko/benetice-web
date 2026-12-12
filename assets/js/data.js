@@ -22,25 +22,27 @@
     "kronika-ii-2006-soucasnost": "Kronika II (2006–současnost)",
   };
 
+  // Obsah = databáze (co správce přidal / upravil) + archiv převzatý ze starého webu (data/seed.json).
+  // Záznam v databázi má přednost; skrytý nebo smazaný archivní příspěvek je v databázi jako 'draft'.
+  let dbPostsP = null, overP = null;
+  const dbPosts = () => (dbPostsP ||= sb.from("posts")
+    .select("slug,title,excerpt,category,cover_url,published_at,status")
+    .eq("status", "published").lte("published_at", new Date().toISOString()).limit(5000)
+    .then(({ data, error }) => { if (error) throw error; return data || []; }));
+  const overridden = () => (overP ||= sb.rpc("post_slugs").then(({ data }) => new Set(data || [])));
+
+  async function allPosts() {
+    const arch = (await seed()).posts.filter((p) => p.status === "published");
+    if (!sb) return arch;
+    const [db, over] = await Promise.all([dbPosts(), overridden()]);
+    return [...db, ...arch.filter((p) => !over.has(p.slug))];
+  }
+
   async function listPosts({ category = null, page = 1, perPage = C.perPage || 10, q = "" } = {}) {
     const from = (page - 1) * perPage;
-    if (sb) {
-      let r = sb.from("posts")
-        .select("slug,title,excerpt,category,cover_url,published_at", { count: "exact" })
-        .eq("status", "published")
-        .lte("published_at", new Date().toISOString())
-        .order("published_at", { ascending: false })
-        .range(from, from + perPage - 1);
-      if (category) r = r.eq("category", category);
-      if (q) r = r.ilike("title", `%${q}%`);
-      const { data, count, error } = await r;
-      if (error) throw error;
-      return { items: data, total: count };
-    }
-    const d = await seed();
-    let all = d.posts.filter((p) => p.status === "published");
+    let all = await allPosts();
     if (category) all = all.filter((p) => p.category === category);
-    if (q) all = all.filter((p) => p.title.toLowerCase().includes(q.toLowerCase()));
+    if (q) { const n = q.toLowerCase(); all = all.filter((p) => p.title.toLowerCase().includes(n)); }
     all.sort((a, b) => b.published_at.localeCompare(a.published_at));
     return { items: all.slice(from, from + perPage), total: all.length };
   }
@@ -49,7 +51,8 @@
     if (sb) {
       const { data, error } = await sb.from("posts").select("*").eq("slug", slug).maybeSingle();
       if (error) throw error;
-      return data;
+      if (data) return data;
+      if ((await overridden()).has(slug)) return null;   // skrytý archivní příspěvek
     }
     return (await seed()).posts.find((p) => p.slug === slug) || null;
   }
@@ -58,26 +61,28 @@
     if (sb) {
       const { data, error } = await sb.from("pages").select("*").eq("slug", slug).maybeSingle();
       if (error) throw error;
-      return data;
+      if (data) return data;
     }
     return (await seed()).pages.find((p) => p.slug === slug) || null;
   }
 
   async function listPages(section) {
-    if (sb) {
-      const { data } = await sb.from("pages").select("slug,title,section,sort").eq("section", section).order("sort");
-      return data || [];
-    }
-    return (await seed()).pages.filter((p) => p.section === section).sort((a, b) => a.sort - b.sort);
+    const arch = (await seed()).pages.filter((p) => p.section === section);
+    let db = [];
+    if (sb) { const { data } = await sb.from("pages").select("slug,title,section,sort").eq("section", section); db = data || []; }
+    const m = new Map(arch.map((p) => [p.slug, p]));
+    db.forEach((p) => m.set(p.slug, p));
+    return [...m.values()].sort((a, b) => a.sort - b.sort);
   }
 
   async function listNotices() {
     const today = new Date().toISOString().slice(0, 10);
+    let all = (await seed()).notices || [];
     if (sb) {
-      const { data } = await sb.from("notices").select("*").order("posted_on", { ascending: false });
-      return (data || []).filter((n) => !n.remove_on || n.remove_on >= today);
+      const { data } = await sb.from("notices").select("*");
+      all = [...(data || []), ...all];
     }
-    return ((await seed()).notices || []).filter((n) => !n.remove_on || n.remove_on >= today);
+    return all.filter((n) => !n.remove_on || n.remove_on >= today).sort((a, b) => b.posted_on.localeCompare(a.posted_on));
   }
 
   // pomocníci pro výpis
@@ -101,5 +106,5 @@
     </li>`;
   }
 
-  window.Bene = { live, sb, CATS, listPosts, getPost, getPage, listPages, listNotices, fmtDate, fmtShort, esc, clean, media, postItem, rootPath };
+  window.Bene = { live, sb, seed, CATS, listPosts, getPost, getPage, listPages, listNotices, fmtDate, fmtShort, esc, clean, media, postItem, rootPath };
 })();

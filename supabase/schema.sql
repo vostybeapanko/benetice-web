@@ -46,6 +46,7 @@ create table if not exists public.posts (
 );
 create index if not exists posts_pub_idx on public.posts (status, published_at desc);
 create index if not exists posts_cat_idx on public.posts (category, published_at desc);
+create index if not exists posts_created_by_idx on public.posts (created_by);
 
 -- ---------- Stránky (Obecní úřad, O obci, Kontakty…) ----------
 create table if not exists public.pages (
@@ -70,7 +71,7 @@ create table if not exists public.notices (
 
 -- updated_at automaticky
 create or replace function public.touch_updated_at() returns trigger
-language plpgsql as $$ begin new.updated_at = now(); return new; end $$;
+language plpgsql set search_path = public as $$ begin new.updated_at = now(); return new; end $$;
 drop trigger if exists posts_touch on public.posts;
 create trigger posts_touch before update on public.posts for each row execute function public.touch_updated_at();
 drop trigger if exists pages_touch on public.pages;
@@ -82,53 +83,28 @@ alter table public.posts   enable row level security;
 alter table public.pages   enable row level security;
 alter table public.notices enable row level security;
 
--- Veřejnost: čte jen publikované
-drop policy if exists "public read posts" on public.posts;
+-- Veřejnost čte jen publikované; zápis jen ověřený správce (heslo + 2FA = aal2)
 create policy "public read posts" on public.posts for select
-  using (status = 'published' and published_at <= now() or public.is_verified_admin());
-
-drop policy if exists "public read pages" on public.pages;
+  using ((status = 'published' and published_at <= now()) or public.is_verified_admin());
 create policy "public read pages" on public.pages for select using (true);
-
-drop policy if exists "public read notices" on public.notices;
 create policy "public read notices" on public.notices for select using (true);
-
--- Zápis jen ověřený správce (heslo + 2FA)
-drop policy if exists "admin write posts" on public.posts;
-create policy "admin write posts" on public.posts for all
-  using (public.is_verified_admin()) with check (public.is_verified_admin());
-
-drop policy if exists "admin write pages" on public.pages;
-create policy "admin write pages" on public.pages for all
-  using (public.is_verified_admin()) with check (public.is_verified_admin());
-
-drop policy if exists "admin write notices" on public.notices;
-create policy "admin write notices" on public.notices for all
-  using (public.is_verified_admin()) with check (public.is_verified_admin());
-
-drop policy if exists "admin sees self" on public.admins;
-create policy "admin sees self" on public.admins for select using (user_id = auth.uid());
+create policy "admin insert posts" on public.posts for insert with check (public.is_verified_admin());
+create policy "admin update posts" on public.posts for update using (public.is_verified_admin()) with check (public.is_verified_admin());
+create policy "admin delete posts" on public.posts for delete using (public.is_verified_admin());
+create policy "admin insert pages" on public.pages for insert with check (public.is_verified_admin());
+create policy "admin update pages" on public.pages for update using (public.is_verified_admin()) with check (public.is_verified_admin());
+create policy "admin delete pages" on public.pages for delete using (public.is_verified_admin());
+create policy "admin insert notices" on public.notices for insert with check (public.is_verified_admin());
+create policy "admin update notices" on public.notices for update using (public.is_verified_admin()) with check (public.is_verified_admin());
+create policy "admin delete notices" on public.notices for delete using (public.is_verified_admin());
+create policy "admin sees self" on public.admins for select using (user_id = (select auth.uid()));
 
 -- ---------- Úložiště souborů (fotky, PDF) ----------
-insert into storage.buckets (id, name, public)
-values ('media', 'media', true)
-on conflict (id) do nothing;
-
-drop policy if exists "media public read" on storage.objects;
-create policy "media public read" on storage.objects for select
-  using (bucket_id = 'media');
-
-drop policy if exists "media admin write" on storage.objects;
-create policy "media admin write" on storage.objects for insert
-  with check (bucket_id = 'media' and public.is_verified_admin());
-
-drop policy if exists "media admin update" on storage.objects;
-create policy "media admin update" on storage.objects for update
-  using (bucket_id = 'media' and public.is_verified_admin());
-
-drop policy if exists "media admin delete" on storage.objects;
-create policy "media admin delete" on storage.objects for delete
-  using (bucket_id = 'media' and public.is_verified_admin());
+-- Veřejný bucket: soubory jsou dostupné přes veřejnou URL, výpis obsahu ne.
+insert into storage.buckets (id, name, public) values ('media', 'media', true) on conflict (id) do nothing;
+create policy "media admin write" on storage.objects for insert with check (bucket_id = 'media' and public.is_verified_admin());
+create policy "media admin update" on storage.objects for update using (bucket_id = 'media' and public.is_verified_admin());
+create policy "media admin delete" on storage.objects for delete using (bucket_id = 'media' and public.is_verified_admin());
 
 -- ============================================================
 -- Po vytvoření uživatele (Authentication → Users → Add user)
