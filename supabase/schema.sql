@@ -112,3 +112,12 @@ create policy "media admin delete" on storage.objects for delete using (bucket_i
 --   insert into public.admins (user_id, name)
 --   select id, 'Starostka' from auth.users where email = 'ou.benetice@seznam.cz';
 -- ============================================================
+
+-- Ověřený správce smí vidět seznam souborů (nutné pro přepis souboru). Veřejnost čte jen přes veřejné URL.
+create policy "media admin read" on storage.objects for select using (bucket_id = 'media' and public.is_verified_admin());
+
+-- Adresy všech příspěvků v databázi (i skrytých) – web podle nich skryje upravené/smazané archivní příspěvky.
+create or replace function public.post_slugs()
+returns setof text language sql stable security definer set search_path = public
+as $$ select slug from public.posts $$;
+grant execute on function public.post_slugs() to anon, authenticated;
